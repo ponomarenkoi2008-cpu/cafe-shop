@@ -15,7 +15,7 @@ const port = process.env.APP_PORT || 5000;
 const pool = mysql.createPool({
   host: process.env.DB_HOST || '127.0.0.1',
   port: 3306,
-  user: 'root', // Используем root, как показано на вашем скриншоте Workbench
+  user: 'ilya', // Используем root, как показано на вашем скриншоте Workbench
   password: process.env.DB_PASS || 'ManagerPass123!', // Подставит ваш пароль из env-файла
   database: process.env.DB_NAME || 'cafe_db',
   waitForConnections: true,
