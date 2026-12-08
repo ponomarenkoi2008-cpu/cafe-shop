@@ -3,15 +3,13 @@ entity categories {
   *id : int <<PK>>
   --
   name : varchar(100)
-  description : varchar(255)
 }
 
 entity menu_items {
   *id : int <<PK>>
   --
-  title : varchar(150)
+  name : varchar(150)
   price : decimal(10,2)
-  is_available : boolean
   category_id : int <<FK>>
 }
 
@@ -20,7 +18,6 @@ entity orders {
   --
   order_type : varchar(50)
   created_at : timestamp
-  total_sum : decimal(10,2)
 }
 
 entity order_items {
@@ -29,10 +26,9 @@ entity order_items {
   order_id : int <<FK>>
   menu_item_id : int <<FK>>
   quantity : int
-  unit_price : decimal(10,2)
 }
 
 categories ||--o{ menu_items
-orders ||--|{ order_items
+orders ||--o{ order_items
 menu_items ||--o{ order_items
 @enduml
