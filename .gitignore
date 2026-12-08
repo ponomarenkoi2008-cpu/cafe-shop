@@ -20,3 +20,4 @@ notpasvord.env
 
 .venv/
 scripts/notpasvord.env
+scripts/docs/jsdoc/
