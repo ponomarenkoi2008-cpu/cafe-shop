@@ -17,3 +17,6 @@ dist/
 notpasvord.env
 node_modules/
 notpasvord.env
+
+.venv/
+scripts/notpasvord.env

@@ -1,0 +1,34 @@
+@startuml
+entity categories {
+  *id : int <<PK>>
+  --
+  name : varchar(100)
+}
+
+entity menu_items {
+  *id : int <<PK>>
+  --
+  name : varchar(150)
+  price : decimal(10,2)
+  category_id : int <<FK>>
+}
+
+entity orders {
+  *id : int <<PK>>
+  --
+  order_type : varchar(50)
+  created_at : timestamp
+}
+
+entity order_items {
+  *id : int <<PK>>
+  --
+  order_id : int <<FK>>
+  menu_item_id : int <<FK>>
+  quantity : int
+}
+
+categories ||--o{ menu_items
+orders ||--o{ order_items
+menu_items ||--o{ order_items
+@enduml

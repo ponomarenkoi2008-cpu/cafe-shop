@@ -1,0 +1,171 @@
+openapi: 3.0.3
+info:
+  title: Cafe Shop API
+  version: 0.1.0
+  description: API автоматизации кофейни (меню, заказы, аналитика)
+servers:
+  - url: http://localhost:3000
+paths:
+  /:
+    get:
+      summary: Информация о кофейне
+      responses:
+        '200':
+          description: Приветственное сообщение и список категорий
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shop:
+                    type: string
+                    example: Кубанский Гос. Университет (филиал)
+                  message:
+                    type: string
+                    example: Добро пожаловать в API управления кофейней!
+                  categories:
+                    type: array
+                    items:
+                      type: string
+                    example: ["Кофе", "Чай", "Выпечка", "Десерты"]
+  /api/menu:
+    get:
+      summary: Получение актуального меню кофейни
+      responses:
+        '200':
+          description: Список позиций меню из представления v_menu_client
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  menu:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/MenuItem'
+        '500':
+          description: Ошибка СУБД при чтении прейскуранта
+  /api/orders:
+    post:
+      summary: Оформление нового чека (заказа)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - order_type
+              properties:
+                order_type:
+                  type: string
+                  enum: ["В зале", "На вынос"]
+                  example: В зале
+      responses:
+        '201':
+          description: Новая продажа успешно зарегистрирована в СУБД
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: ✅ Новая продажа успешно зарегистрирована в СУБД.
+                  order_id:
+                    type: integer
+                    example: 15
+        '400':
+          description: Не указан или некорректен тип обслуживания
+  /api/stats:
+    get:
+      summary: Аналитический отчёт по продажам
+      responses:
+        '200':
+          description: Статистика продаж по категориям
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  report_date:
+                    type: string
+                    format: date
+                    example: '2026-12-08'
+                  stats:
+                    type: array
+                    items:
+                      type: object
+        '500':
+          description: Ошибка СУБД при получении статистики
+  /health:
+    get:
+      summary: Проверка работоспособности сервера
+      responses:
+        '200':
+          description: Сервер работает
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  uptime:
+                    type: number
+                    example: 124.56
+  /about:
+    get:
+      summary: Краткая информация об API
+      responses:
+        '200':
+          description: Текстовое описание сервиса
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: About Cafe API
+  /version:
+    get:
+      summary: Текущая версия API сервиса
+      responses:
+        '200':
+          description: Имя сервиса и версия
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  service:
+                    type: string
+                    example: cafe-automation
+                  version:
+                    type: string
+                    example: 0.1.0
+components:
+  schemas:
+    MenuItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Капучино
+        price:
+          type: string
+          example: '180.00'
+        category:
+          type: string
+          example: Кофе
