@@ -6,6 +6,7 @@ const swaggerUi = require('swagger-ui-express');
 require('dotenv').config({ path: path.join(__dirname, '../notpasvord.env') });
 
 const { getMenu, createOrder, getSalesStats } = require('./menu');
+const { calculateTotal } = require('./price');
 
 const app = express();
 const port = process.env.PORT || process.env.APP_PORT || 3000;
@@ -31,6 +32,7 @@ app.get('/api/menu', async (req, res) => {
     const menu = await getMenu();
     res.json({ success: true, menu });
   } catch (error) {
+    console.error('[api] GET /api/menu:', error.message);
     res.status(500).json({
       success: false,
       error: 'Ошибка СУБД при чтении прейскуранта: ' + error.message
@@ -56,10 +58,24 @@ app.post('/api/orders', async (req, res) => {
       order_id: newId
     });
   } catch (error) {
+    console.error('[api] POST /api/orders:', error.message);
     res.status(400).json({
       success: false,
       error: 'Бизнес-логика СУБД отклонила операцию: ' + error.message
     });
+  }
+});
+
+app.post('/cart/total', (req, res) => {
+  const items = req.body && req.body.items;
+  if (!Array.isArray(items)) {
+    return res.status(400).json({ error: 'items должен быть массивом' });
+  }
+  try {
+    res.json({ total: calculateTotal(items) });
+  } catch (err) {
+    console.error('[api] POST /cart/total:', err.message);
+    res.status(400).json({ error: err.message });
   }
 });
 
@@ -72,6 +88,7 @@ app.get('/api/stats', async (req, res) => {
       stats
     });
   } catch (error) {
+    console.error('[api] GET /api/stats:', error.message);
     res.status(500).json({ success: false, error: error.message });
   }
 });
