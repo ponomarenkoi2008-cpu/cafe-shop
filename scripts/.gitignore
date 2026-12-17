@@ -5,3 +5,7 @@ ssh-keygen*
 
 before/
 after/
+coverage/
+htmlcov/
+.pytest_cache/
+__pycache__/
