@@ -10,7 +10,7 @@ for (const dir of subDirs) {
 
 fs.writeFileSync(
   path.join(name, 'README.md'),
-  `# Модуль кофейни Node.js (${name})\n\nАвтоматизация бизнес-процессов.\n`
+  `# Модуль кофейни Node.js (${name})\n\nАвтоматизация бизнес-процессов.\n`,
 );
 
 console.log(`✅ Структура кофейни на Node.js успешно создана: ${path.resolve(name)}`);
