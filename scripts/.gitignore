@@ -9,3 +9,7 @@ coverage/
 htmlcov/
 .pytest_cache/
 __pycache__/
+
+.env.test
+reports/
+.coverage

@@ -6,3 +6,4 @@ after/
 package-lock.json
 docs/
 *.md
+htmlcov/
