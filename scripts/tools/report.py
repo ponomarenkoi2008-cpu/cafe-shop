@@ -5,11 +5,11 @@ import os
 import sys
 from decimal import Decimal
 from pathlib import Path
+
 import pymysql
 from dotenv import load_dotenv
 
 logger = logging.getLogger("cafe.report")
-DISCOUNT_PERCENT = Decimal("10")
 
 
 def load_config() -> dict:

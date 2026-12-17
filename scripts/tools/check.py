@@ -1,5 +1,4 @@
 import requests
-import json
 
 print("☕ Запуск проверки интеграции склада с API поставщиков...")
 try:

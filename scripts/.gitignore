@@ -2,3 +2,6 @@
 notpasvord.env
 ssh-keygen*
 .venv/
+
+before/
+after/
