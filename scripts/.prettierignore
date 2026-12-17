@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+before/
+after/
+.venv/
+package-lock.json
+docs/
+*.md
