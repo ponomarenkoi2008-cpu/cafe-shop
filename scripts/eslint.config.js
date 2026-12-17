@@ -3,7 +3,7 @@ const globals = require('globals');
 const prettierConfig = require('eslint-config-prettier');
 
 module.exports = [
-  { ignores: ['node_modules/', 'coverage/', 'before/', 'after/', '.venv/'] },
+  { ignores: ['node_modules/', 'coverage/', 'htmlcov/', 'before/', 'after/', '.venv/'] },
   js.configs.recommended,
   {
     files: ['**/*.js'],
@@ -16,6 +16,12 @@ module.exports = [
       eqeqeq: ['error', 'always'],
       curly: ['error', 'all'],
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: {
+      globals: { ...globals.jest },
     },
   },
   prettierConfig,
